@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "./scene.css" layer(components);
+@import "./stops.css" layer(components);
+
+@theme {
+  --font-sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-led: "Doto Variable", ui-monospace, monospace;
+  --color-ink: #1e1353;
+  --color-band: #ffc400;
+  --color-coral: #f4442e;
+  --color-pitch: #0b6b46;
+  --color-violet: #3b1fa3;
+  --color-paper: #f6f3ff;
+}
+
+@layer base {
+  body {
+    @apply bg-ink font-sans text-ink antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  h2 {
+    @apply leading-[1.05] font-extrabold tracking-tight text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-band);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

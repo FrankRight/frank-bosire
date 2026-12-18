@@ -1,0 +1,157 @@
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent } from "react";
+import { projects, stops } from "./content";
+import { Journey } from "./journey";
+import { Matatu } from "./scene/Matatu";
+import { Road, Scenery } from "./scene/Scenery";
+import { skyPainter } from "./sky";
+import { ApprovalDemo } from "./ui/ApprovalDemo";
+import { RouteMap } from "./ui/RouteMap";
+import { Billboard, Stop } from "./ui/Stop";
+import { Ticket } from "./ui/Ticket";
+import { Windows } from "./ui/Windows";
+
+const LAST = stops.length - 1;
+
+// People who ask for less motion, and screens too short for the scene, get the same stops as a normal page.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const short = matchMedia("(max-height: 519px), (max-width: 55.99rem) and (max-height: 629px)");
+const touch = matchMedia("(pointer: coarse)");
+let isShort = short.matches;
+let width = innerWidth;
+
+const useStill = () =>
+  useSyncExternalStore(
+    (notify) => {
+      const check = () => {
+        // A phone's address bar changes the height while scrolling. Only turning the phone should switch pages.
+        if (!touch.matches || innerWidth !== width) isShort = short.matches;
+        width = innerWidth;
+        notify();
+      };
+      calm.addEventListener("change", check);
+      addEventListener("resize", check);
+      return () => {
+        calm.removeEventListener("change", check);
+        removeEventListener("resize", check);
+      };
+    },
+    () => calm.matches || isShort,
+  );
+
+const WORDS = [
+  { word: "Frank", from: 0 },
+  { word: "Bosire", from: 5 },
+];
+
+function Name() {
+  return (
+    <h1 className="name" data-part="name">
+      <span className="sr-only">Frank Bosire</span>
+      {WORDS.map(({ word, from }) => (
+        <span className="word" aria-hidden="true" key={word}>
+          {[...word].map((letter, i) => (
+            <span className="letter" key={i} style={{ "--n": from + i } as CSSProperties}>
+              {letter}
+            </span>
+          ))}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+function Stops({ stop, goTo }: { stop: number; goTo: (stop: number) => void }) {
+  return (
+    <>
+      <Stop index={0} here={stop === 0} label="Start">
+        <div className="intro">
+          <p>I build websites, web apps and AI agent interfaces in Nairobi. Hop on and I’ll show you around.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <button type="button" className="button" onClick={() => goTo(1)}>
+              Start the ride
+            </button>
+            <button type="button" className="text-link" onClick={() => goTo(LAST)}>
+              Skip to contact
+            </button>
+          </div>
+        </div>
+      </Stop>
+      <Stop index={1} here={stop === 1} label={projects.mboya.title}>
+        <Billboard project={projects.mboya} tone="bg-band text-ink" />
+      </Stop>
+      <Stop index={2} here={stop === 2} label={projects.livefootball.title}>
+        <Billboard project={projects.livefootball} tone="bg-pitch text-white" />
+      </Stop>
+      <Stop index={3} here={stop === 3} label={projects.agent.title}>
+        <Billboard project={projects.agent} tone="bg-violet text-white">
+          <ApprovalDemo />
+        </Billboard>
+      </Stop>
+      <Stop index={4} here={stop === 4} label="Open source">
+        <Windows />
+      </Stop>
+      <Stop index={5} here={stop === 5} label="Contact">
+        <Ticket goTo={goTo} />
+      </Stop>
+    </>
+  );
+}
+
+function Ride() {
+  const root = useRef<HTMLElement>(null);
+  const journey = useRef<Journey | null>(null);
+  const [stop, setStop] = useState(0);
+
+  useEffect(() => {
+    const ride = new Journey(root.current!, LAST, setStop);
+    journey.current = ride;
+    return () => ride.destroy();
+  }, []);
+
+  const goTo = useCallback((to: number) => journey.current?.goTo(to), []);
+
+  // Tabbing into a stop that's further along drives the bus there.
+  const follow = (event: FocusEvent) => {
+    const at = event.target.closest<HTMLElement>("[data-stop]")?.dataset.stop;
+    if (at !== undefined && Number(at) !== stop) goTo(Number(at));
+  };
+
+  return (
+    <main ref={root} className="journey" onFocus={follow} style={{ height: `${LAST * 135 + 100}svh` }}>
+      <div className="stage">
+        <Scenery>
+          <Name />
+        </Scenery>
+        <Road />
+        <canvas className="petals" data-part="petals" aria-hidden="true" />
+        <div className="world" data-speed={1}>
+          <Stops stop={stop} goTo={goTo} />
+        </div>
+        <Matatu board={stops[stop]!.sign} />
+        <RouteMap stop={stop} goTo={goTo} />
+      </div>
+    </main>
+  );
+}
+
+function StillPage() {
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => skyPainter(root.current!)(0), []);
+  const goTo = (to: number) => root.current?.querySelector(`[data-stop="${to}"]`)?.scrollIntoView();
+  return (
+    <main ref={root} className="still">
+      <div className="stage">
+        <Scenery>
+          <Name />
+        </Scenery>
+        <Road />
+        <Matatu board={stops[0]!.sign} />
+      </div>
+      <Stops stop={-1} goTo={goTo} />
+    </main>
+  );
+}
+
+export function App() {
+  return useStill() ? <StillPage /> : <Ride />;
+}
