@@ -1,5 +1,5 @@
 import { Petals } from "./petals";
-import { SKY_TOP, skyPainter } from "./sky";
+import { NIGHT, skyPainter } from "./sky";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
 const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -27,7 +27,8 @@ export class Journey {
   private moon: HTMLElement;
   private marker: HTMLElement;
   private petals: Petals;
-  private paint: (p: number) => string;
+  private paint: ReturnType<typeof skyPainter>;
+  private skyTop = "";
   private intro: HTMLElement;
   private bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
   private raf = 0;
@@ -42,6 +43,7 @@ export class Journey {
   private w = 0;
   private h = 0;
   private room = 1;
+  private morning = this.bar.content;
   private top = 0;
   private radius = 1;
   private off = new AbortController();
@@ -73,7 +75,7 @@ export class Journey {
     cancelAnimationFrame(this.raf);
     this.off.abort();
     document.body.style.backgroundColor = "";
-    this.bar.content = SKY_TOP[0]!;
+    this.bar.content = this.morning;
   }
 
   goTo(stop: number, behavior: ScrollBehavior = "smooth") {
@@ -135,27 +137,33 @@ export class Journey {
     for (const wheel of this.wheels) wheel.style.transform = `rotate(${turn.toFixed(1)}deg)`;
 
     // Colours repaint in small steps, so most frames only move layers.
-    const step = Math.round(p * 24) / 24;
+    const day = (p / this.lastStop) * NIGHT;
+    const step = Math.round(day * 24) / 24;
     // The page behind the scene takes the road's colour, for the extra space when a phone hides its address bar.
-    if (step !== this.painted) document.body.style.backgroundColor = this.paint((this.painted = step));
+    if (step !== this.painted) {
+      const colours = this.paint((this.painted = step));
+      document.body.style.backgroundColor = colours.road!;
+      this.skyTop = colours["sky-top"]!;
+    }
     // The name goes down behind the city as the ride begins. The sun rises, crosses and sets.
     this.name.style.transform = `translate3d(${-x * 0.2}px,${h * 0.68 * smooth(clamp(p / 0.85, 0, 1))}px,0)`;
     // On narrow screens the name sinks through the introduction, so the introduction fades first.
     if (w < 896) this.intro.style.opacity = clamp(1.2 - p * 6, 0, 1).toFixed(2);
     else this.intro.style.opacity = "";
-    const s = clamp(p / 4.5, 0, 1);
+    const s = clamp(day / 4.5, 0, 1);
     const sunY = 0.14 + 1.55 * (s - 0.45) ** 2 + 6 * Math.max(0, s - 0.8) ** 2;
     this.sun.style.transform = `translate3d(${w * (0.72 - 0.54 * s)}px,${h * sunY}px,0)`;
-    const m = clamp(p - 4, 0, 1);
+    const m = clamp(day - 4, 0, 1);
     this.moon.style.transform = `translate3d(${w * (0.94 - 0.04 * m - (w > 895 ? 0.06 : 0))}px,${h * (0.8 - 0.69 * smooth(m))}px,0)`;
     this.marker.style.transform = `translateX(${((p / this.lastStop) * 100).toFixed(3)}%)`;
 
     const stop = Math.round(p);
     if (stop !== this.stop) {
       this.onStop((this.stop = stop));
-      this.bar.content = SKY_TOP[stop]!;
     }
 
+    // The browser's own bar follows the sky once the bus is nearly at a stop.
+    if (Math.abs(p - stop) < 0.04 && this.bar.content !== this.skyTop) this.bar.content = this.skyTop;
     this.petals.step(dt, v);
     this.raf = requestAnimationFrame(this.frame);
   };

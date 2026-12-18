@@ -1,4 +1,4 @@
-// One palette per stop, from morning to night. The journey blends between them.
+// Six moments from morning to night. The journey blends between them, however many stops there are.
 const KEYS = ["sky-top", "sky-mid", "sky-low", "hill-far", "hill-near", "city-far", "city-near", "bloom", "bloom-light", "trunk", "earth", "grass", "road"];
 
 const DAY = [
@@ -15,12 +15,12 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 
 const PALETTES = DAY.map((phase) => phase.map(rgb));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/** The colour at the top of the sky at each stop, for the browser's own bar. */
-export const SKY_TOP = DAY.map((phase) => phase[0]!);
+/** The last moment of the day. */
+export const NIGHT = DAY.length - 1;
 
 /**
- * Colours the scene for a point on the route. Each layer lists the colours it uses in data-sky and only gets those,
- * so a change of light never makes the browser restyle the whole page. Returns the colour of the road.
+ * Colours the scene for a moment between 0 (morning) and NIGHT. Each layer lists the colours it uses in data-sky and only gets those,
+ * so a change of light never makes the browser restyle the whole page. Returns the colours.
  */
 export function skyPainter(root: HTMLElement) {
   const parts = [...root.querySelectorAll<HTMLElement>("[data-sky]")].map((el) => ({ el, keys: el.dataset.sky!.split(" ") }));
@@ -39,6 +39,6 @@ export function skyPainter(root: HTMLElement) {
       for (const key of keys) if (next[key] !== shown[key]) el.style.setProperty(`--${key}`, next[key]!);
     }
     shown = next;
-    return next.road!;
+    return next;
   };
 }

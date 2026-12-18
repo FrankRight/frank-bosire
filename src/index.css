@@ -11,6 +11,9 @@
   --color-pitch: #0b6b46;
   --color-violet: #3b1fa3;
   --color-paper: #f6f3ff;
+  --color-tangerine: #ff9142;
+  --color-lake: #1557c0;
+  --color-shell: #ffe3c4;
 }
 
 @layer base {

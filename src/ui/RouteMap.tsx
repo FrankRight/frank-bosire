@@ -1,9 +1,10 @@
+import type { CSSProperties } from "react";
 import { stops } from "../content";
 
 /** The route: where the bus is, and a way to jump to any stop. */
 export function RouteMap({ stop, goTo }: { stop: number; goTo: (stop: number) => void }) {
   return (
-    <nav className="route" aria-label="Stops">
+    <nav className="route" aria-label="Stops" style={{ "--stops": stops.length } as CSSProperties}>
       <ol>
         {stops.map(({ name }, i) => (
           <li key={name}>

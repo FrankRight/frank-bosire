@@ -4,7 +4,7 @@ My website, live at https://frank-bosire.vercel.app: a bus ride through Nairobi 
 
 ## Change the site
 
-- `src/content.ts` holds all the text, the projects and the contact details. Fill in `whatsapp` (digits only, starting with 254) and `email` to show those buttons on the last stop.
+- `src/content.ts` holds all the text, the projects and the contact details. To add a billboard, add an entry to `projects` and a stop with the same `id` to `stops`. Fill in `whatsapp` (digits only, starting with 254) and `email` to show those buttons on the last stop.
 - `src/prs.ts` holds the merged pull requests, one for each lit window.
 - `src/journey.ts` turns scrolling into the drive, and `src/sky.ts` holds the colours for each time of day.
 - People who ask for less motion, and very short screens, get the same stops as a normal page (`StillPage` in `src/App.tsx`).

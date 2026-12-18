@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { contact, github, needs, places } from "../content";
+import { contact, github, needs, places, stops } from "../content";
 import frank from "../assets/frank.webp";
+import { NewTab } from "./NewTab";
 import { Pick } from "./Pick";
 
 export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
@@ -35,25 +36,25 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
           </p>
           <p>
             I’ve built something close:{" "}
-            <button type="button" className="text-link" onClick={() => goTo(choice.stop)}>
+            <button type="button" className="text-link" onClick={() => goTo(stops.findIndex(({ id }) => id === choice.stop))}>
               ride back to {choice.example}
             </button>
           </p>
         </div>
         <div className="ticket-stub">
           {contact.whatsapp && (
-            <a className="button" href={`https://wa.me/${contact.whatsapp}?text=${message}`}>
+            <NewTab className="button" href={`https://wa.me/${contact.whatsapp}?text=${message}`}>
               WhatsApp me
-            </a>
+            </NewTab>
           )}
           {contact.email && (
             <a className="button" href={`mailto:${contact.email}?subject=Project%20enquiry&body=${message}`}>
               Email me
             </a>
           )}
-          <a className={canSend ? "text-link" : "button"} href={github}>
-            <span>Find me on </span>GitHub
-          </a>
+          <NewTab className={canSend ? "text-link" : "button"} href={github}>
+            <span className="long">Find me on </span>GitHub
+          </NewTab>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { allPullRequests } from "../content";
 import { pullRequests } from "../prs";
+import { NewTab } from "./NewTab";
 
 const COLUMNS = 10;
 const STEPS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: COLUMNS, ArrowUp: -COLUMNS };
@@ -56,12 +57,12 @@ export function Windows() {
           <h2>59 windows, 59 merged pull requests</h2>
           <p>Each one is work I’ve had merged into AGNT5’s open-source SDKs, templates and agent skills.</p>
           <div className="picked" aria-live="polite">
-            <a href={`https://github.com/agnt5dev/${pr.repo}/pull/${pr.number}`}>{pr.title}</a>
+            <NewTab href={`https://github.com/agnt5dev/${pr.repo}/pull/${pr.number}`}>{pr.title}</NewTab>
             <span>{pr.repo}</span>
           </div>
-          <a className="button" href={allPullRequests}>
+          <NewTab className="button" href={allPullRequests}>
             See them all
-          </a>
+          </NewTab>
         </div>
         <div className="legs" aria-hidden="true" />
       </div>

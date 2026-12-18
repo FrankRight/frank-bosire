@@ -76,21 +76,20 @@ function Stops({ stop, goTo }: { stop: number; goTo: (stop: number) => void }) {
           </div>
         </div>
       </Stop>
-      <Stop index={1} here={stop === 1} label={projects.mboya.title}>
-        <Billboard project={projects.mboya} tone="bg-band text-ink" />
-      </Stop>
-      <Stop index={2} here={stop === 2} label={projects.livefootball.title}>
-        <Billboard project={projects.livefootball} tone="bg-pitch text-white" />
-      </Stop>
-      <Stop index={3} here={stop === 3} label={projects.agent.title}>
-        <Billboard project={projects.agent} tone="bg-violet text-white">
-          <ApprovalDemo />
-        </Billboard>
-      </Stop>
-      <Stop index={4} here={stop === 4} label="Open source">
+      {stops.map(({ id }, i) => {
+        const project = projects[id];
+        return (
+          project && (
+            <Stop key={id} index={i} here={stop === i} label={project.title}>
+              <Billboard project={project}>{id === "agent" && <ApprovalDemo />}</Billboard>
+            </Stop>
+          )
+        );
+      })}
+      <Stop index={LAST - 1} here={stop === LAST - 1} label="Open source">
         <Windows />
       </Stop>
-      <Stop index={5} here={stop === 5} label="Contact">
+      <Stop index={LAST} here={stop === LAST} label="Contact">
         <Ticket goTo={goTo} />
       </Stop>
     </>
