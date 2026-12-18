@@ -16,4 +16,4 @@ My website, live at https://frank-bosire.vercel.app: a matatu ride through Nairo
 
 ## Publish it
 
-    npx vercel deploy --prod
+Push to `main` and Vercel publishes the site. Other branches get their own preview link.
