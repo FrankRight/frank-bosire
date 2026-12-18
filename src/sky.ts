@@ -15,9 +15,12 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 
 const PALETTES = DAY.map((phase) => phase.map(rgb));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** The colour at the top of the sky at each stop, for the browser's own bar. */
+export const SKY_TOP = DAY.map((phase) => phase[0]!);
+
 /**
  * Colours the scene for a point on the route. Each layer lists the colours it uses in data-sky and only gets those,
- * so a change of light never makes the browser restyle the whole page.
+ * so a change of light never makes the browser restyle the whole page. Returns the colour of the road.
  */
 export function skyPainter(root: HTMLElement) {
   const parts = [...root.querySelectorAll<HTMLElement>("[data-sky]")].map((el) => ({ el, keys: el.dataset.sky!.split(" ") }));
@@ -36,5 +39,6 @@ export function skyPainter(root: HTMLElement) {
       for (const key of keys) if (next[key] !== shown[key]) el.style.setProperty(`--${key}`, next[key]!);
     }
     shown = next;
+    return next.road!;
   };
 }

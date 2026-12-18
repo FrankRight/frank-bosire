@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { contact, github, needs, places } from "../content";
+import frank from "../assets/frank.webp";
 import { Pick } from "./Pick";
 
 export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
@@ -12,9 +13,18 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
   return (
     <div className="last-stop">
       <div className="about">
-        <h2>Last stop. I’m Frank.</h2>
-        <p>Most days I write React, TypeScript and Next.js. I also work in Python, build Android apps in Kotlin and write some Go.</p>
-        <p>Nairobi is on UTC+3, so my day overlaps with Africa, Europe and the Middle East.</p>
+        <div className="hello">
+          <div className="portrait">
+            <img src={frank} alt="Frank Bosire" width="640" height="800" />
+          </div>
+          <h2>
+            Last stop. <span>I’m Frank.</span>
+          </h2>
+        </div>
+        <div className="about-text">
+          <p>Most days I write React, TypeScript and Next.js. I also work in Python, build Android apps in Kotlin and write some Go.</p>{" "}
+          <p>Nairobi is on UTC+3, so my day overlaps with Africa, Europe and the Middle East.</p>
+        </div>
       </div>
       <div className="ticket">
         <div className="ticket-body">
@@ -42,7 +52,7 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
             </a>
           )}
           <a className={canSend ? "text-link" : "button"} href={github}>
-            Find me on GitHub
+            <span>Find me on </span>GitHub
           </a>
         </div>
       </div>

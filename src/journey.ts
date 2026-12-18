@@ -1,8 +1,11 @@
 import { Petals } from "./petals";
-import { skyPainter } from "./sky";
+import { SKY_TOP, skyPainter } from "./sky";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
 const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+
+/** How far the page scrolls between two stops, in screen heights. App.tsx uses it for the page height and the snap points. */
+export const LEG = 1.35;
 
 /** The bus slows down into each stop, then creeps instead of freezing. */
 function distance(p: number) {
@@ -24,7 +27,9 @@ export class Journey {
   private moon: HTMLElement;
   private marker: HTMLElement;
   private petals: Petals;
-  private paint: (p: number) => void;
+  private paint: (p: number) => string;
+  private intro: HTMLElement;
+  private bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
   private raf = 0;
   private last = 0;
   private p: number;
@@ -53,6 +58,7 @@ export class Journey {
     this.sun = part("sun");
     this.moon = part("moon");
     this.marker = part("marker");
+    this.intro = root.querySelector(".intro")!;
     this.paint = skyPainter(root);
     this.wheels = [...root.querySelectorAll<SVGElement>('[data-part="wheel"]')];
     this.petals = new Petals(part("petals"));
@@ -66,6 +72,8 @@ export class Journey {
   destroy() {
     cancelAnimationFrame(this.raf);
     this.off.abort();
+    document.body.style.backgroundColor = "";
+    this.bar.content = SKY_TOP[0]!;
   }
 
   goTo(stop: number, behavior: ScrollBehavior = "smooth") {
@@ -78,10 +86,10 @@ export class Journey {
 
   // Sizes are read here only, so a frame never has to wait for layout.
   private measure = () => {
-    const stage = this.root.firstElementChild as HTMLElement;
+    const stage = this.root.querySelector<HTMLElement>(".stage")!;
     this.w = stage.clientWidth;
     this.h = stage.clientHeight;
-    this.room = Math.max(1, this.root.offsetHeight - this.h);
+    this.room = this.lastStop * LEG * this.h;
     this.top = this.root.offsetTop;
     this.radius = this.bus.clientWidth * (34 / 540);
     this.layers = [...this.root.querySelectorAll<HTMLElement>("[data-speed]")].map((el) => ({
@@ -125,9 +133,13 @@ export class Journey {
 
     // Colours repaint in small steps, so most frames only move layers.
     const step = Math.round(p * 24) / 24;
-    if (step !== this.painted) this.paint((this.painted = step));
+    // The page behind the scene takes the road's colour, for the extra space when a phone hides its address bar.
+    if (step !== this.painted) document.body.style.backgroundColor = this.paint((this.painted = step));
     // The name goes down behind the city as the ride begins. The sun rises, crosses and sets.
     this.name.style.transform = `translate3d(${-x * 0.2}px,${h * 0.68 * smooth(clamp(p / 0.85, 0, 1))}px,0)`;
+    // On narrow screens the name sinks through the introduction, so the introduction fades first.
+    if (w < 896) this.intro.style.opacity = clamp(1.2 - p * 6, 0, 1).toFixed(2);
+    else this.intro.style.opacity = "";
     const s = clamp(p / 4.5, 0, 1);
     const sunY = 0.14 + 1.55 * (s - 0.45) ** 2 + 6 * Math.max(0, s - 0.8) ** 2;
     this.sun.style.transform = `translate3d(${w * (0.72 - 0.54 * s)}px,${h * sunY}px,0)`;
@@ -136,7 +148,10 @@ export class Journey {
     this.marker.style.transform = `translateX(${((p / this.lastStop) * 100).toFixed(3)}%)`;
 
     const stop = Math.round(p);
-    if (stop !== this.stop) this.onStop((this.stop = stop));
+    if (stop !== this.stop) {
+      this.onStop((this.stop = stop));
+      this.bar.content = SKY_TOP[stop]!;
+    }
 
     this.petals.step(dt, v);
     this.raf = requestAnimationFrame(this.frame);

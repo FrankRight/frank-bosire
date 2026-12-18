@@ -8,14 +8,14 @@ export function Stop({ index, here, label, children }: { index: number; here: bo
   );
 }
 
-type Project = { title: string; text: string; made: string; link?: { label: string; href: string }; image?: { src: string; alt: string } };
+type Project = { title: string; text: string; made: string; link?: { label: string; href: string }; image?: { src: string; alt: string; zoom?: string } };
 
 /** A roadside billboard: picture on one side, words on the other. */
 export function Billboard({ project, tone, children }: { project: Project; tone: string; children?: ReactNode }) {
   return (
     <div className="board">
       <div className="board-face">
-        <div className="board-media">{project.image ? <img src={project.image.src} alt={project.image.alt} /> : children}</div>
+        <div className="board-media">{project.image ? <img src={project.image.src} alt={project.image.alt} style={{ "--zoom": project.image.zoom } as CSSProperties} /> : children}</div>
         <div className={`board-copy ${tone}`}>
           <h2>{project.title}</h2>
           <p>{project.text}</p>

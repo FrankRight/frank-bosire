@@ -1,7 +1,14 @@
 /* The moving world: sky, hills, city, roadside, road and the bus. */
 .journey { position: relative; }
+.snap { position: absolute; left: 0; width: 1px; height: 1px; }
+/* On touch screens each swipe drives to the next stop, so nothing is left half off the screen. */
+@media (pointer: coarse) {
+  html:has(.journey) { scroll-snap-type: y mandatory; }
+  .snap { scroll-snap-align: start; scroll-snap-stop: always; }
+  .stage { touch-action: pan-y pinch-zoom; }
+}
 .stage {
-  position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; background: #6cc4f1;
+  position: sticky; top: 0; height: 100svh; overflow: hidden; overflow: clip; isolation: isolate; background: #6cc4f1;
 }
 .sky { position: absolute; inset: 0; background: linear-gradient(var(--sky-top), var(--sky-mid) 44%, var(--sky-low) 74%); }
 .layer { position: absolute; left: 0; display: flex; pointer-events: none; will-change: transform; }
@@ -40,8 +47,8 @@
 
 /* The name stands between the hills and the city, so the skyline crosses it. */
 .name {
-  position: absolute; inset: 28svh 0 auto; padding-left: 5vw; will-change: transform;
-  font-size: min(19.5vw, 19svh); line-height: .84; font-weight: 900; font-stretch: 118%; letter-spacing: -.035em;
+  position: absolute; inset: 10svh 0 auto; padding-left: 4.5vw; will-change: transform;
+  font-size: var(--name); line-height: .84; font-weight: 900; font-stretch: 118%; letter-spacing: -.035em;
 }
 .word { display: block; white-space: nowrap; }
 .letter { display: inline-block; animation: letter-in 1.15s calc(var(--n) * 55ms + .15s) cubic-bezier(.16, 1.1, .3, 1) backwards; }
@@ -62,8 +69,11 @@
 .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite alternate; }
 .peck { transform-box: fill-box; transform-origin: 0 100%; animation: peck 5s ease-in-out infinite; }
 
-/* Keeps the moon clear of the heading at the last stop. */
+/* Narrow screens. --name is also used to place the introduction under the name. */
+:root { --name: min(24vw, 12.5svh); }
 @media (max-width: 55.99rem) {
+  .roadside svg { height: 34svh; }
+  .stars { opacity: calc(var(--lights) * .6); }
   .moon { width: 7svh; height: 7svh; margin: -3.5svh; }
 }
 

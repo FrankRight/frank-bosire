@@ -34,7 +34,7 @@ export const projects = {
     text: "Live scores, line-ups and tables in an app you can install. Fans choose which teams and events send them a notification. There’s a native Android version too.",
     made: "React, TypeScript, Express and Kotlin",
     link: undefined,
-    image: { src: livefootball, alt: "LiveFootball asking a new visitor which competitions to follow" },
+    image: { src: livefootball, alt: "LiveFootball asking a new visitor which competitions to follow", zoom: "1.42" },
   },
   agent: {
     title: "Browser automation prototype",
@@ -47,9 +47,9 @@ export const projects = {
 
 /** What a visitor can ask for, and the stop that shows something like it. */
 export const needs = [
-  { label: "a website", stop: 1, example: "Decent Mboya Construction" },
+  { label: "a website", stop: 1, example: "Decent Mboya" },
   { label: "a web app", stop: 2, example: "LiveFootball" },
-  { label: "an AI agent", stop: 3, example: "a browser automation prototype" },
+  { label: "an AI agent", stop: 3, example: "an AI agent prototype" },
   { label: "an Android app", stop: 2, example: "LiveFootball for Android" },
 ];
 export const places = ["my business", "my startup", "my team", "my school"];

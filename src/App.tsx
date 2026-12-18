@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
 import { projects, stops } from "./content";
-import { Journey } from "./journey";
+import { Journey, LEG } from "./journey";
 import { Matatu } from "./scene/Matatu";
 import { Road, Scenery } from "./scene/Scenery";
 import { skyPainter } from "./sky";
@@ -14,7 +14,7 @@ const LAST = stops.length - 1;
 
 // People who ask for less motion, and screens too short for the scene, get the same stops as a normal page.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const short = matchMedia("(max-height: 519px), (max-width: 55.99rem) and (max-height: 629px)");
+const short = matchMedia("(max-height: 519px), (max-width: 55.99rem) and (max-height: 624px)");
 const touch = matchMedia("(pointer: coarse)");
 let isShort = short.matches;
 let width = innerWidth;
@@ -116,8 +116,33 @@ function Ride() {
     if (at !== undefined && Number(at) !== stop) goTo(Number(at));
   };
 
+  // The world moves sideways, so a sideways swipe drives one stop too.
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const press = (event: PointerEvent) => {
+    swipe.current = event.pointerType === "touch" && event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  };
+  const lift = (event: PointerEvent) => {
+    const from = swipe.current;
+    swipe.current = null;
+    if (!from) return;
+    const dx = event.clientX - from.x;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < 1.5 * Math.abs(event.clientY - from.y)) return;
+    goTo(Math.min(Math.max(stop + (dx < 0 ? 1 : -1), 0), LAST));
+  };
+
   return (
-    <main ref={root} className="journey" onFocus={follow} style={{ height: `${LAST * 135 + 100}svh` }}>
+    <main
+      ref={root}
+      className="journey"
+      onFocus={follow}
+      onPointerDown={press}
+      onPointerUp={lift}
+      onPointerCancel={() => (swipe.current = null)}
+      style={{ height: `calc(${LAST * LEG * 100}svh + 100lvh)` }}
+    >
+      {stops.map(({ name }, i) => (
+        <i key={name} className="snap" aria-hidden="true" style={{ top: `${i * LEG * 100}svh` }} />
+      ))}
       <div className="stage">
         <Scenery>
           <Name />
@@ -136,7 +161,7 @@ function Ride() {
 
 function StillPage() {
   const root = useRef<HTMLElement>(null);
-  useEffect(() => skyPainter(root.current!)(0), []);
+  useEffect(() => void skyPainter(root.current!)(0), []);
   const goTo = (to: number) => root.current?.querySelector(`[data-stop="${to}"]`)?.scrollIntoView();
   return (
     <main ref={root} className="still">

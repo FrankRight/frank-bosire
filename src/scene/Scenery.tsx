@@ -6,7 +6,7 @@ import { Tiles } from "./Tiles";
 // Three groups of stars that twinkle in turn. Each group is one element, drawn with shadows.
 const STARS = [0, 1, 2].map((group) =>
   Array.from({ length: 24 }, (_, i) => i * 3 + group)
-    .map((i) => `${((i * 61.8) % 100).toFixed(1)}vw ${((i * 37.3) % 56).toFixed(1)}svh 0 ${((i * 7) % 4) * 0.2}px #fff`)
+    .map((i) => `${((i * 61.8) % 100).toFixed(1)}vw ${((i * i * 7.7 + i * 23.1) % 56).toFixed(1)}svh 0 ${((i * 7) % 4) * 0.2}px #fff`)
     .join(),
 );
 
