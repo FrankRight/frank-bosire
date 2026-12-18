@@ -1,6 +1,6 @@
 # Frank Bosire
 
-My website, live at https://frank-bosire.vercel.app: a matatu ride through Nairobi that stops at my work. Built with Vite, React, TypeScript and Tailwind CSS.
+My website, live at https://frank-bosire.vercel.app: a bus ride through Nairobi that stops at my work. Built with Vite, React, TypeScript and Tailwind CSS.
 
 ## Change the site
 

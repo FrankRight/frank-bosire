@@ -1,4 +1,4 @@
-// A matatu-style horn, played only when somebody presses the bus.
+// A short tune on the bus horn, played only when somebody presses the bus.
 let audio: AudioContext | undefined;
 
 export function horn() {

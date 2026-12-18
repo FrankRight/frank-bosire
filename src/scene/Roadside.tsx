@@ -37,7 +37,7 @@ function Lamp({ x, stork = false }: { x: number; stork?: boolean }) {
   );
 }
 
-function Duka({ x }: { x: number }) {
+function Shop({ x }: { x: number }) {
   return (
     <g transform={`translate(${x} 400)`}>
       <path d="M0 0v-112h150V0z" fill="#17805a" />
@@ -48,7 +48,7 @@ function Duka({ x }: { x: number }) {
       <path d="M-10-84l10-30h150l10 30z" fill="#fff" />
       {[0, 2, 4].map((i) => <path key={i} d={`M${-10 + i * 28.3}-84l${3.5 + 0}-30h25l3 30z`} fill="#f4442e" />)}
       <path d="M22-114v-26h106v26z" fill="#ffc400" />
-      <text x="75" y="-120" textAnchor="middle" fontSize="20" fontWeight="800" fill="#1e1353">DUKA</text>
+      <text x="75" y="-120" textAnchor="middle" fontSize="20" fontWeight="800" fill="#1e1353">SHOP</text>
     </g>
   );
 }
@@ -65,7 +65,7 @@ export function Roadside() {
       <Jacaranda x={190} />
       <Lamp x={480} stork />
       <Jacaranda x={760} size={0.78} />
-      <Duka x={960} />
+      <Shop x={960} />
       <Jacaranda x={1330} size={1.12} />
       <Lamp x={1610} />
       <path d="M0 420v-20q60-10 120-4t130-2 150 4 170-4 160 4 190-4 180 2 200-2 190 4 170-4 240 6v20z" fill="var(--grass)" />

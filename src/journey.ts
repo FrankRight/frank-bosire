@@ -92,11 +92,14 @@ export class Journey {
     this.room = this.lastStop * LEG * this.h;
     this.top = this.root.offsetTop;
     this.radius = this.bus.clientWidth * (34 / 540);
-    this.layers = [...this.root.querySelectorAll<HTMLElement>("[data-speed]")].map((el) => ({
-      el,
-      speed: Number(el.dataset.speed),
-      tile: el.dataset.tiled === undefined ? 0 : el.firstElementChild!.getBoundingClientRect().width,
-    }));
+    this.layers = [...this.root.querySelectorAll<HTMLElement>("[data-speed]")].map((el) => {
+      const tiles = el.dataset.tiled === undefined ? [] : ([...el.children] as HTMLElement[]);
+      const tile = tiles[0]?.getBoundingClientRect().width ?? 0;
+      // Narrow screens need fewer copies of the scenery. Copies that can never be seen cost nothing when hidden.
+      const needed = tile ? Math.ceil(this.w / tile) + 1 : 0;
+      tiles.forEach((copy, i) => (copy.style.display = i < needed ? "" : "none"));
+      return { el, speed: Number(el.dataset.speed), tile };
+    });
     this.petals.resize(this.w, this.h);
   };
 

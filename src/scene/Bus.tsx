@@ -17,7 +17,7 @@ function Wheel({ x }: { x: number }) {
   );
 }
 
-export function Matatu({ board }: { board: string }) {
+export function Bus({ board }: { board: string }) {
   const hop = useRef<HTMLButtonElement>(null);
   const honk = () => {
     horn();
@@ -30,7 +30,7 @@ export function Matatu({ board }: { board: string }) {
 
   return (
     <div className="bus" data-part="bus" data-sky="lights">
-      <button ref={hop} type="button" onClick={honk} aria-label="Sound the matatu's horn">
+      <button ref={hop} type="button" onClick={honk} aria-label="Sound the bus horn">
         <svg viewBox="0 0 540 260" role="presentation">
           <defs>
             <clipPath id="body"><path d={BODY} /></clipPath>

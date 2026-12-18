@@ -10,14 +10,14 @@ export const contact = {
 export const github = "https://github.com/FrankRight";
 export const allPullRequests = "https://github.com/search?q=author%3AFrankRight+org%3Aagnt5dev+is%3Amerged&type=pullrequests";
 
-/** "sign" is what the matatu's lit board says at that stop. */
+/** "sign" is what the bus's lit board says at that stop. */
 export const stops = [
-  { name: "Start", sign: "KARIBU" },
+  { name: "Start", sign: "WELCOME" },
   { name: "Decent Mboya", sign: "DECENT MBOYA" },
   { name: "LiveFootball", sign: "LIVEFOOTBALL" },
   { name: "AI agent", sign: "AI AGENT" },
   { name: "Open source", sign: "59 MERGED" },
-  { name: "Contact", sign: "MWISHO" },
+  { name: "Contact", sign: "LAST STOP" },
 ];
 
 export const projects = {

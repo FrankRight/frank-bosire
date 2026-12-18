@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
 import { projects, stops } from "./content";
 import { Journey, LEG } from "./journey";
-import { Matatu } from "./scene/Matatu";
+import { Bus } from "./scene/Bus";
 import { Road, Scenery } from "./scene/Scenery";
 import { skyPainter } from "./sky";
 import { ApprovalDemo } from "./ui/ApprovalDemo";
@@ -152,7 +152,7 @@ function Ride() {
         <div className="world" data-speed={1}>
           <Stops stop={stop} goTo={goTo} />
         </div>
-        <Matatu board={stops[stop]!.sign} />
+        <Bus board={stops[stop]!.sign} />
         <RouteMap stop={stop} goTo={goTo} />
       </div>
     </main>
@@ -170,7 +170,7 @@ function StillPage() {
           <Name />
         </Scenery>
         <Road />
-        <Matatu board={stops[0]!.sign} />
+        <Bus board={stops[0]!.sign} />
       </div>
       <Stops stop={-1} goTo={goTo} />
     </main>
