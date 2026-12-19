@@ -3,8 +3,9 @@ import { projects, stops } from "./content";
 import { Journey, LEG } from "./journey";
 import { Bus } from "./scene/Bus";
 import { Road, Scenery } from "./scene/Scenery";
-import { skyPainter } from "./sky";
-import { ApprovalDemo } from "./ui/ApprovalDemo";
+import { MORNING, skyPainter } from "./sky";
+import { AgentDemo } from "./ui/AgentDemo";
+import { MessageMe } from "./ui/MessageMe";
 import { RouteMap } from "./ui/RouteMap";
 import { Billboard, Stop } from "./ui/Stop";
 import { Ticket } from "./ui/Ticket";
@@ -13,29 +14,33 @@ import { Windows } from "./ui/Windows";
 const LAST = stops.length - 1;
 
 // People who ask for less motion, and screens too short for the scene, get the same stops as a normal page.
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const short = matchMedia("(max-height: 519px), (max-width: 55.99rem) and (max-height: 624px)");
-const touch = matchMedia("(pointer: coarse)");
-let isShort = short.matches;
-let width = innerWidth;
+// There is no window while the page is being built, so the ride is what gets built.
+const inBrowser = typeof window !== "undefined";
+const media = (query: string) => (inBrowser ? matchMedia(query) : undefined);
+const calm = media("(prefers-reduced-motion: reduce)");
+const short = media("(max-height: 519px), (max-width: 55.99rem) and (max-height: 624px)");
+const touch = media("(pointer: coarse)");
+let isShort = Boolean(short?.matches);
+let width = inBrowser ? innerWidth : 0;
 
 const useStill = () =>
   useSyncExternalStore(
     (notify) => {
       const check = () => {
         // A phone's address bar changes the height while scrolling. Only turning the phone should switch pages.
-        if (!touch.matches || innerWidth !== width) isShort = short.matches;
+        if (!touch?.matches || innerWidth !== width) isShort = Boolean(short?.matches);
         width = innerWidth;
         notify();
       };
-      calm.addEventListener("change", check);
+      calm?.addEventListener("change", check);
       addEventListener("resize", check);
       return () => {
-        calm.removeEventListener("change", check);
+        calm?.removeEventListener("change", check);
         removeEventListener("resize", check);
       };
     },
-    () => calm.matches || isShort,
+    () => Boolean(calm?.matches) || isShort,
+    () => false,
   );
 
 const WORDS = [
@@ -60,40 +65,34 @@ function Name() {
   );
 }
 
-function Stops({ stop, goTo }: { stop: number; goTo: (stop: number) => void }) {
+function Intro({ goTo }: { goTo: (stop: number) => void }) {
   return (
-    <>
-      <Stop index={0} here={stop === 0} label="Start">
-        <div className="intro">
-          <p>I build websites, web apps and AI agent interfaces in Nairobi. Hop on and I’ll show you around.</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <button type="button" className="button" onClick={() => goTo(1)}>
-              Start the ride
-            </button>
-            <button type="button" className="text-link" onClick={() => goTo(LAST)}>
-              Skip to contact
-            </button>
-          </div>
-        </div>
-      </Stop>
-      {stops.map(({ id }, i) => {
-        const project = projects[id];
-        return (
-          project && (
-            <Stop key={id} index={i} here={stop === i} label={project.title}>
-              <Billboard project={project}>{id === "agent" && <ApprovalDemo />}</Billboard>
-            </Stop>
-          )
-        );
-      })}
-      <Stop index={LAST - 1} here={stop === LAST - 1} label="Open source">
-        <Windows />
-      </Stop>
-      <Stop index={LAST} here={stop === LAST} label="Contact">
-        <Ticket goTo={goTo} />
-      </Stop>
-    </>
+    <div className="intro">
+      <p>I’m a senior software engineer in Nairobi. I build AI agent tools, web apps and websites. Hop on and I’ll show you around.</p>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="button" className="button" onClick={() => goTo(1)}>
+          Start the ride
+        </button>
+        <button type="button" className="text-link" onClick={() => goTo(LAST)}>
+          Skip to contact
+        </button>
+      </div>
+    </div>
   );
+}
+
+function Stops({ stop, goTo }: { stop: number; goTo: (stop: number) => void }) {
+  return stops.map(({ id, name }, i) => {
+    const project = projects[id];
+    return (
+      <Stop key={id} index={i} here={stop === i} label={project?.title ?? name}>
+        {project && <Billboard project={project}>{id === "agent" && <AgentDemo />}</Billboard>}
+        {id === "start" && <Intro goTo={goTo} />}
+        {id === "windows" && <Windows />}
+        {id === "contact" && <Ticket goTo={goTo} />}
+      </Stop>
+    );
+  });
 }
 
 function Ride() {
@@ -137,7 +136,7 @@ function Ride() {
       onPointerDown={press}
       onPointerUp={lift}
       onPointerCancel={() => (swipe.current = null)}
-      style={{ height: `calc(${LAST * LEG * 100}svh + 100lvh)` }}
+      style={{ ...MORNING, height: `calc(${LAST * LEG * 100}svh + 100lvh)` }}
     >
       {stops.map(({ name }, i) => (
         <i key={name} className="snap" aria-hidden="true" style={{ top: `${i * LEG * 100}svh` }} />
@@ -153,6 +152,7 @@ function Ride() {
         </div>
         <Bus board={stops[stop]!.sign} />
         <RouteMap stop={stop} goTo={goTo} />
+        {stop < LAST && <MessageMe />}
       </div>
     </main>
   );
@@ -163,7 +163,7 @@ function StillPage() {
   useEffect(() => void skyPainter(root.current!)(0), []);
   const goTo = (to: number) => root.current?.querySelector(`[data-stop="${to}"]`)?.scrollIntoView();
   return (
-    <main ref={root} className="still">
+    <main ref={root} className="still" style={MORNING}>
       <div className="stage">
         <Scenery>
           <Name />
@@ -172,6 +172,7 @@ function StillPage() {
         <Bus board={stops[0]!.sign} />
       </div>
       <Stops stop={-1} goTo={goTo} />
+      <MessageMe />
     </main>
   );
 }

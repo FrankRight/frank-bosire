@@ -3,19 +3,52 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Frank Bosire, React and TypeScript developer in Nairobi</title>
-    <meta name="description" content="Take a bus ride through Frank Bosire's work: websites, web apps and AI agent interfaces, built in Nairobi." />
+    <title>Frank Bosire, senior software engineer in Nairobi</title>
+    <meta name="description" content="Take a bus ride through Frank Bosire's work: AI agent tools, web apps and websites, built in Nairobi." />
     <link rel="canonical" href="__SITE__/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="__SITE__/" />
-    <meta property="og:title" content="Frank Bosire, developer in Nairobi" />
-    <meta property="og:description" content="Take a bus ride through my work: websites, web apps and AI agent interfaces." />
+    <meta property="og:title" content="Frank Bosire, senior software engineer in Nairobi" />
+    <meta property="og:description" content="Take a bus ride through my work: AI agent tools, web apps and websites." />
     <meta property="og:image" content="__SITE__/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#6cc4f1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <noscript>
+      <!-- Without scripts the bus can't drive, so the stops follow each other down a normal page. -->
+      <style>
+        .journey { height: auto !important; overflow-x: clip; }
+        .journey .stage { position: relative; height: 100svh; overflow: visible; }
+        .journey .world { position: static; padding-top: 100svh; }
+        .journey .stop { position: relative; left: 0; height: auto; padding: 4rem 5vw; background: #f6f2ff; }
+        .journey .stop:last-of-type { background: #1e1353; }
+        .journey .stop > * { position: static; translate: none; width: 100%; max-width: 74rem; height: auto; margin-inline: auto; }
+        .journey .board-face { height: auto; min-height: 20rem; }
+        .journey .board-media:not(:has(.agent)) { max-height: 26rem; }
+        .journey .stop :is(.typed, .approval, .ticket) { opacity: 1; translate: none; rotate: none; }
+        .journey .stop h2 { font-stretch: 112%; }
+        .journey .stop img { scale: 1; }
+        .journey .stop .pane { background: var(--glow); }
+        .journey .approval { padding-bottom: 1.1rem; }
+        .journey .about-text { background: none; }
+        .journey .bus { transform: none; }
+        .journey .message { position: fixed; }
+        .journey :is(.snap, .route, .legs, .approval-buttons, .intro .button, .intro .text-link) { display: none; }
+      </style>
+    </noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Frank Bosire",
+        "jobTitle": "Senior software engineer",
+        "url": "__SITE__/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
+        "sameAs": ["https://github.com/FrankRight", "https://www.linkedin.com/in/frankright/"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

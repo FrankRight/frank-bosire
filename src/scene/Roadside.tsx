@@ -62,7 +62,8 @@ export function Roadside() {
           <stop offset="1" stopColor="#ffe6a3" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <Jacaranda x={190} />
+      {/* Small, so the B in the name can be read */}
+      <Jacaranda x={190} size={0.45} />
       <Lamp x={480} stork />
       <Jacaranda x={760} size={0.78} />
       <Shop x={960} />

@@ -38,8 +38,33 @@
 }
 .floodlight { position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--lights) * .8); background: radial-gradient(60% 70% at 50% 0, rgb(255 236 170 / .55), transparent); mix-blend-mode: soft-light; }
 
-/* AI approval demo */
-.approval-scene { display: grid; height: 100%; place-content: center; gap: 1rem; padding: 1.25rem; background: #e5dffb; color: var(--color-ink); }
+/* AI agent demo */
+.agent { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: clamp(.6rem, 1.8vw, 1.6rem); background: #e5dffb; color: var(--color-ink); }
+.agent > * { flex: none; }
+.agent-window { position: relative; width: 100%; max-width: 38rem; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 1.1rem 2.4rem -1.2rem rgb(30 19 83 / .5); }
+.agent-bar { display: flex; align-items: center; gap: .4rem; padding: .5rem .9rem; background: var(--color-ink); color: #fff; font-size: .95rem; font-weight: 650; line-height: 1.2; }
+.agent-bar i { width: .6rem; height: .6rem; border-radius: 50%; background: #6c5fb0; }
+.agent-bar span { margin-left: .5rem; }
+.agent-bar span:last-child { margin-left: auto; color: #7df5e4; }
+.agent-page { display: grid; gap: .9rem; padding: 1.1rem 1.4rem 5.6rem; font-size: 1rem; font-weight: 650; }
+.agent-page p { display: grid; gap: .25rem; }
+.agent-field { min-width: 0; border: 2px solid #c9bff0; border-radius: 7px; padding: .4rem .75rem; font-weight: 500; line-height: 1.35; white-space: nowrap; overflow: hidden; }
+.typed { display: inline-block; }
+.agent-cursor { position: absolute; left: 62%; top: 58%; display: flex; align-items: flex-end; gap: .1rem; }
+.agent-cursor svg { flex: none; }
+.agent-cursor span { border-radius: 5px; background: #c22f1c; color: #fff; padding: .12rem .5rem; font-size: .875rem; font-weight: 700; line-height: 1.3; translate: 0 .6rem; }
+.agent .approval { position: relative; margin-top: -4.6rem; }
+.agent-note { margin-top: .8rem; font-size: .95rem; }
+/* Each time the bus arrives, the agent types, then its question slides in. */
+.journey .stop:not([data-here="true"]) :is(.typed, .approval) { opacity: 0; }
+.stop[data-here="true"] .typed { animation: type .7s .9s steps(12) backwards; }
+.stop[data-here="true"] .agent-page p + p .typed { animation-delay: 1.9s; }
+.stop[data-here="true"] .agent-cursor { animation: agent-move 2.8s .2s cubic-bezier(.5, 0, .2, 1) backwards; }
+.stop[data-here="true"] .approval:not(:focus-within, [data-answer]) { animation: ask .55s 2.9s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* From the corner to the name, then to the value. The two fields sit side by side on small screens. */
+@keyframes agent-move { 0% { left: 88%; top: 88%; } 20%, 45% { left: var(--name-x, 34%); top: var(--name-y, 34%); } 58%, 82% { left: var(--value-x, 34%); top: var(--value-y, 56%); } }
+@keyframes ask { from { opacity: 0; translate: 0 2.5rem; } }
 .approval-text { padding: 1.25rem 1.25rem 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
 .approval-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; padding: 1.25rem; }
 .approval { width: min(23rem, 74vw); overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 1.1rem 2.4rem -1rem rgb(30 19 83 / .55); }
@@ -53,11 +78,11 @@
 .small-button.solid { background: var(--color-violet); border-color: var(--color-violet); color: #fff; }
 .small-button.solid:hover { background: var(--color-ink); }
 
-/* 59 windows */
+/* One lit window for each pull request */
 .block-scene { position: absolute; left: 50%; top: 10svh; height: 68svh; width: min(90vw, 74rem); translate: -50% 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 2svh; }
 .block { order: 2; position: relative; width: min(88vw, 46svh); flex: none; }
 .block-wall {
-  display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(4px, 1svh, 11px) clamp(4px, .9svh, 10px); padding: 1.8svh 1.6svh 0;
+  display: grid; grid-template-columns: repeat(var(--columns), 1fr); gap: clamp(4px, 1svh, 11px) clamp(4px, .9svh, 10px); padding: 1.8svh 1.6svh 0;
   border-top: 1.2svh solid #7a4bd0; background: #4b2a93; box-shadow: inset -1.6svh 0 0 rgb(20 9 60 / .25);
 }
 .pane { --glow: #ffd45e; aspect-ratio: 1 / 1.12; border-radius: 2px; background: #23124f; transition: scale .18s, background-color .18s; }
@@ -66,6 +91,7 @@
 .pane:nth-child(7n + 2) { --glow: #ffe9ac; }
 .pane:nth-child(11n + 5) { --glow: #ff9f5a; }
 .block-wall .pane[aria-pressed="true"] { animation: none; background: #7df5e4; box-shadow: 0 0 1.6svh .4svh rgb(125 245 228 / .75); scale: 1.22; z-index: 1; }
+.dark-pane { border-radius: 2px; background: #2e1a66; }
 .door { background: #f4442e; border-radius: 3px 3px 0 0; }
 .tanks { position: absolute; right: 8%; bottom: 100%; display: flex; gap: 1.2svh; }
 .tanks i { width: 5svh; height: 4.6svh; border-radius: 1.2svh 1.2svh 0 0; background: repeating-linear-gradient(#17122f 0 1svh, #332a5c 1svh 1.25svh); }
@@ -127,6 +153,23 @@
 .address { width: 100%; font-size: 1rem; }
 .address span { font-weight: 650; user-select: all; }
 
+.profiles { display: flex; gap: 1.2rem; margin-block: -.15em; }
+.profiles .text-link { display: inline-block; padding-block: .25em; }
+
+/* Message button, in view at every stop but the last */
+.message { position: absolute; right: 3vw; bottom: 2.4svh; }
+.message > .button { background: var(--color-band); color: var(--color-ink); box-shadow: 0 .5rem 1.4rem -.5rem rgb(13 10 34 / .7); }
+.message-menu { position: fixed; inset: auto 3vw calc(2.4svh + 3.6rem) auto; margin: 0; min-width: 13rem; border: 0; border-radius: 14px; background: #fff; color: var(--color-ink); padding: .45rem; box-shadow: 0 1rem 2.6rem -.8rem rgb(13 10 34 / .75); }
+.message-menu a { display: block; border-radius: 9px; padding: .7rem .95rem; font-weight: 650; }
+.message-menu a:hover { background: var(--color-band); }
+.still .message { position: fixed; }
+
+/* Page not found */
+.missing { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.3rem; padding: 8vw; color: #fff; font-size: 1.2rem; }
+.missing h1 { max-width: 12ch; font-size: clamp(2.6rem, 9vw, 6.5rem); line-height: .95; font-weight: 900; font-stretch: 118%; letter-spacing: -.03em; }
+.missing-sign { border-radius: .5rem; background: #120d2e; color: #ffb52e; padding: .45em .9em; font: 900 clamp(1.1rem, 3vw, 1.7rem) var(--font-led); letter-spacing: .08em; }
+.missing .button { background: var(--color-band); color: var(--color-ink); }
+
 /* Route map */
 .route { position: absolute; left: 50%; top: 1.6svh; translate: -50% 0; width: min(92vw, 66rem); border-radius: 999px; background: #fff; padding: .55rem 1rem; box-shadow: 0 .5rem 1.6rem -.7rem rgb(13 10 34 / .55); }
 .route ol { position: relative; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
@@ -153,7 +196,14 @@
   .board { top: 9.5svh; height: 70svh; }
   .board-face { height: 62svh; grid-template-rows: 40% 1fr; }
   .board-face:has(.approval) { grid-template-rows: auto 1fr; }
-  .approval-scene { gap: .5rem; padding: .75rem; }
+  .agent { padding: .6rem .7rem; --name-x: 24%; --name-y: 58%; --value-x: 70%; --value-y: 58%; }
+  .agent-bar { padding: .3rem .7rem; font-size: .875rem; }
+  .agent-page { grid-template-columns: 1fr 1fr; gap: .7rem; padding: .45rem .7rem 1.5rem; font-size: .875rem; }
+  .agent-page p { gap: .1rem; }
+  .agent-field { padding: .2rem .5rem; }
+  .agent-cursor { top: 48%; }
+  .agent .approval { margin-top: -.9rem; }
+  .agent-note { display: none; }
   .approval { width: min(23rem, 78vw); }
   .approval-state { padding: .4rem .9rem; }
   .approval-text { padding: .6rem .9rem 0; }
@@ -163,8 +213,11 @@
   .hello { gap: .9rem; margin: 0; }
   .portrait { width: clamp(4.4rem, 12.5svh, 10rem); padding: .3rem .3rem 0; border-radius: .7rem; background-position: 0 calc(100% - .28rem); background-size: 100% .35rem; }
   .portrait img { margin-bottom: .92rem; border-radius: .4rem; }
-  .last-stop { top: 9.5svh; height: 65.5svh; gap: 2svh; }
+  .last-stop { top: 9.5svh; height: 65.5svh; gap: 1.3svh; }
   .ticket-stub { gap: .4rem .85rem; font-size: .92rem; }
+  .message { right: 4vw; bottom: 1svh; }
+  .message > .button { padding: .55em 1em; font-size: .95rem; }
+  .message-menu { inset: auto 4vw calc(1svh + 3rem) auto; }
   .ticket-stub .button { padding: .65em 1.05em; }
   .ticket-stub .long, .address { display: none; }
   .block { width: min(88vw, 54svh); }
@@ -172,35 +225,60 @@
 }
 @media (max-width: 55.99rem) and (max-height: 749px) {
   .tanks { display: none; }
-  .board-face { grid-template-rows: 35% 1fr; }
+  /* The words take the height they need and the picture gets the rest. */
+  .board-face { grid-template-rows: minmax(0, 1fr) auto; }
+  .board-copy { padding-block: .7rem; }
+  .approval-text { padding-top: .45rem; }
+  .approval-buttons { padding-block: .5rem .6rem; }
+  .agent-page { padding-bottom: 1.35rem; }
   .picked { min-height: 4.6em; padding-block: .35rem; }
   .board-face:has(.approval) { height: 65svh; }
   .board-face:has(.approval) .made, .ticket-question { display: none; }
-  .last-stop { top: 9.5svh; height: 66.5svh; gap: 1.2svh; }
+  .last-stop { top: 9.5svh; height: 66.5svh; gap: .4svh; }
   .ticket-body, .ticket-stub { padding: .5rem .9rem; }
   .ticket-body { gap: .35rem; }
   .about { line-height: 1.38; gap: .5rem; }
   .about-text { display: block; }
-  .about-text p { display: inline; }
+  .about-text p:not(.profiles) { display: inline; }
   .portrait { width: 3.9rem; }
   .sentence { font-size: 1.4rem; }
+}
+
+/* The narrowest phones keep both answers on one line. */
+@media (max-width: 23rem) {
+  .approval { width: 100%; }
+  .approval-buttons { flex-wrap: nowrap; padding-inline: .6rem; }
+  .small-button { padding-inline: .55rem; }
+}
+
+/* Laptops with a short window */
+@media (min-width: 56rem) and (max-height: 719px) {
+  .agent { --name-x: 24%; --name-y: 48%; --value-x: 70%; --value-y: 48%; }
+  .agent-page { grid-template-columns: 1fr 1fr; padding: .9rem 1.1rem 3.2rem; }
+  .agent .approval { margin-top: -2.2rem; }
+  .approval-text { padding-top: 1rem; }
+  .approval-buttons { padding-block: 1rem; }
 }
 
 /* Tablets held upright */
 @media (min-width: 40rem) and (max-width: 55.99rem) and (min-height: 740px) {
   .stop h2 { font-size: 2.4rem; }
   .board-face { grid-template-rows: 54% 1fr; }
-  .board-face:has(.approval) { grid-template-rows: 42% 1fr; }
+  .agent { padding: 1.4rem; }
   .board-copy { font-size: 1.3rem; padding: 2rem; }
   .approval-text { padding: 1.1rem 1.25rem 0; }
   .approval-buttons { padding: 1.1rem 1.25rem 1.25rem; }
-  .approval-scene { gap: 1rem; }
+  .agent-page { padding: 1rem 1.2rem 3rem; font-size: 1rem; }
+  .agent .approval { margin-top: -2.2rem; }
+  .agent-note { display: block; }
   .block-sign { width: min(88vw, 36rem); }
   .sign-face { font-size: 1.2rem; padding: 1.5rem; }
   .about { font-size: 1.35rem; }
 }
 
 @media (min-width: 56rem) {
+  /* A dark pane behind the text, because the lit windows of the city are behind it */
+  .about-text { border-radius: .9rem; background: rgb(18 15 56 / .78); padding: .9rem 1.15rem; margin-left: -1.15rem; }
   .intro { left: auto; right: 5vw; top: 15svh; width: min(27vw, 25rem); gap: 1.4rem; }
   .board-face { grid-template: 1fr / 1.5fr 1fr; }
   .block-scene { flex-direction: row; align-items: stretch; justify-content: center; gap: 4vw; }
@@ -213,11 +291,12 @@
 /* The same stops as a normal page, for reduced motion and very short screens */
 .still .stage { position: relative; min-height: 24rem; }
 .still .stop { position: relative; left: 0; height: auto; padding: 4rem 5vw; background: var(--color-paper); }
-.still .stop:last-child { background: var(--color-ink); }
+.still .stop:last-of-type { background: var(--color-ink); padding-bottom: 7rem; }
 .still .stop > * { position: static; translate: none; width: 100%; max-width: 74rem; height: auto; margin-inline: auto; }
 .still .board-face { height: auto; min-height: 20rem; }
-.still .board-media { max-height: 26rem; }
+.still .board-media:not(:has(.agent)) { max-height: 26rem; }
 .still .legs { display: none; }
+.still .about-text { background: none; }
 @media (max-width: 55.99rem) { .still .tanks { display: none; } }
 
 @keyframes unroll { from { clip-path: inset(-3px -3px 100%); } to { clip-path: inset(-3px -3px -3rem); } }

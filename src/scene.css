@@ -53,7 +53,8 @@
 .word { display: block; white-space: nowrap; }
 .letter { display: inline-block; animation: letter-in 1.15s calc(var(--n) * 55ms + .15s) cubic-bezier(.16, 1.1, .3, 1) backwards; }
 
-.bus { position: absolute; left: 5vw; bottom: 5.4svh; width: min(45svh, 68vw); will-change: transform; }
+.bus { position: absolute; left: 5vw; bottom: 5.4svh; width: min(45svh, 68vw); will-change: transform; transform: translate3d(-110vw, 0, 0); }
+.still .bus { transform: none; }
 .bus button { display: block; width: 100%; border-radius: 1.5rem; }
 .bus svg { display: block; width: 100%; overflow: visible; }
 .bus ellipse, .beam { pointer-events: none; }

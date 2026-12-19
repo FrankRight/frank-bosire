@@ -15,7 +15,7 @@ export function Billboard({ project, children }: { project: Project; children?: 
   return (
     <div className="board">
       <div className="board-face">
-        <div className="board-media">{project.image ? <img src={project.image.src} alt={project.image.alt} fetchPriority="low" /> : children}</div>
+        <div className="board-media">{project.image ? <img src={project.image.src} alt={project.image.alt} fetchPriority="low" style={{ objectPosition: project.image.keep && "50% 100%" }} /> : children}</div>
         <div className={`board-copy ${project.tone}`}>
           <h2>{project.title}</h2>
           <p>{project.text}</p>

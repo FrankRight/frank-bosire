@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 // Six moments from morning to night. The journey blends between them, however many stops there are.
 const KEYS = ["sky-top", "sky-mid", "sky-low", "hill-far", "hill-near", "city-far", "city-near", "bloom", "bloom-light", "trunk", "earth", "grass", "road"];
 
@@ -14,6 +16,9 @@ const LIGHTS = [0, 0, 0, 0.12, 0.75, 1];
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const PALETTES = DAY.map((phase) => phase.map(rgb));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** The morning colours, so the page has them before any script runs. */
+export const MORNING = { "--lights": "0", ...Object.fromEntries(KEYS.map((key, i) => [`--${key}`, DAY[0]![i]!])) } as CSSProperties;
 
 /** The last moment of the day. */
 export const NIGHT = DAY.length - 1;

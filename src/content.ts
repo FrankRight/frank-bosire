@@ -3,6 +3,7 @@ import diani from "./assets/diani.webp";
 import mboya from "./assets/mboya.webp";
 import riviaquote from "./assets/riviaquote.webp";
 import timber from "./assets/timber.webp";
+import { pullRequests } from "./prs";
 
 /** The phone number is used for WhatsApp and for calls. Start it with the country code. */
 export const contact = {
@@ -10,7 +11,13 @@ export const contact = {
   email: "frankbosire2017@gmail.com",
 };
 
+const digits = contact.phone.replace(/\D/g, "");
+export const callLink = `tel:+${digits}`;
+export const whatsappLink = (message: string) => `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+export const mailLink = (message: string) => `mailto:${contact.email}?subject=${encodeURIComponent("Hello from your website")}&body=${encodeURIComponent(message)}`;
+
 export const github = "https://github.com/FrankRight";
+export const linkedin = "https://www.linkedin.com/in/frankright/";
 export const allPullRequests = "https://github.com/search?q=author%3AFrankRight+org%3Aagnt5dev+is%3Amerged&type=pullrequests";
 
 export type Project = {
@@ -20,7 +27,8 @@ export type Project = {
   /** Background and text colours of the board. */
   tone: string;
   link: { label: string; href: string };
-  image?: { src: string; alt: string };
+  /** "keep" says which edge stays in view when the board is shallower than the picture. The usual one is the top. */
+  image?: { src: string; alt: string; keep?: "bottom" };
 };
 
 /** Each of these gets a billboard. Its key is the "id" of its stop. */
@@ -47,7 +55,7 @@ export const projects: Record<string, Project> = {
     made: "Made at Riviatechs with Next.js, TypeScript and Prisma",
     tone: "bg-tangerine text-ink",
     link: { label: "Open the app", href: "https://quote.riviatechs.com" },
-    image: { src: riviaquote, alt: "The first of eight steps in Riviaquote, asking for the customer’s details" },
+    image: { src: riviaquote, keep: "bottom", alt: "A finished roofing quotation in Riviaquote with sample figures, showing the materials, labour and total" },
   },
   carlex: {
     title: "Carlex",
@@ -55,7 +63,7 @@ export const projects: Record<string, Project> = {
     made: "Made at Riviatechs with Next.js, TypeScript and Prisma",
     tone: "bg-lake text-white",
     link: { label: "Open the app", href: "https://carlex.riviatechs.com" },
-    image: { src: carlex, alt: "Carlex, with a form for choosing a vehicle’s make, model and variant" },
+    image: { src: carlex, alt: "Carlex showing each import tax and the total for a sample Toyota Corolla Axio" },
   },
   diani: {
     title: "Diani Gifts",
@@ -66,32 +74,33 @@ export const projects: Record<string, Project> = {
     image: { src: diani, alt: "Diani Gifts, showing carved animals for sale with their prices" },
   },
   agent: {
-    title: "Browser automation prototype",
-    text: "An AI model reads the screen and uses a website the way a person would. Before it creates anything, it stops and asks. Go on, give it an answer.",
+    title: "An agent that asks first",
+    text: "My AI agent prototype uses websites the way people do. Before it creates anything, it stops and asks you. Go on, answer it.",
     made: "Made with Python, React and TypeScript",
     tone: "bg-violet text-white",
     link: { label: "Read the code", href: "https://github.com/FrankRight/browser-automation-prototype" },
   },
 };
 
-/** The route, in order. "sign" is what the bus's lit board says at that stop. */
+/** The route, in order, strongest work first. "sign" is what the bus's lit board says at that stop. */
 export const stops = [
   { id: "start", name: "Start", sign: "WELCOME" },
-  { id: "mboya", name: "Decent Mboya", sign: "DECENT MBOYA" },
-  { id: "timber", name: "Timber", sign: "TIMBER" },
-  { id: "riviaquote", name: "Riviaquote", sign: "RIVIAQUOTE" },
-  { id: "carlex", name: "Carlex", sign: "CARLEX" },
-  { id: "diani", name: "Diani Gifts", sign: "DIANI GIFTS" },
   { id: "agent", name: "AI agent", sign: "AI AGENT" },
-  { id: "windows", name: "Open source", sign: "59 MERGED" },
+  { id: "windows", name: "AGNT5", sign: `${pullRequests.length} MERGED` },
+  { id: "riviaquote", name: "Riviaquote", sign: "RIVIAQUOTE" },
+  { id: "mboya", name: "Decent Mboya", sign: "DECENT MBOYA" },
+  { id: "carlex", name: "Carlex", sign: "CARLEX" },
+  { id: "timber", name: "Timber", sign: "TIMBER" },
+  { id: "diani", name: "Diani Gifts", sign: "DIANI GIFTS" },
   { id: "contact", name: "Contact", sign: "LAST STOP" },
 ];
 
 /** What a visitor can ask for, and the stop that shows something like it. */
-export const needs = [
+export const needs: { label: string; stop: string; example: string; place?: string }[] = [
   { label: "a website", stop: "mboya", example: "Decent Mboya" },
   { label: "an online shop", stop: "diani", example: "Diani Gifts" },
   { label: "a web app", stop: "riviaquote", example: "Riviaquote" },
-  { label: "an AI agent", stop: "agent", example: "an AI agent prototype" },
+  { label: "an AI agent", stop: "agent", example: "the agent that asks first" },
+  { label: "a developer", stop: "windows", example: "my work on AGNT5", place: "my team" },
 ];
 export const places = ["my business", "my startup", "my team", "my school"];

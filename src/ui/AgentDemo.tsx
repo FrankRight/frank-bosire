@@ -5,8 +5,8 @@ const RESULT = {
   no: { state: "Not approved", text: "The run stops. Nothing was created." },
 };
 
-/** A simplified copy of the prototype's approval step. */
-export function ApprovalDemo() {
+/** A simplified copy of a real run: the agent fills in a form, then stops and asks. The stylesheet plays it when the bus arrives. */
+export function AgentDemo() {
   const [answer, setAnswer] = useState<"yes" | "no">();
   const used = useRef(false);
   const first = useRef<HTMLButtonElement>(null);
@@ -23,7 +23,36 @@ export function ApprovalDemo() {
   const result = answer && RESULT[answer];
 
   return (
-    <div className="approval-scene">
+    <div className="agent">
+      <div className="agent-window" aria-hidden="true">
+        <div className="agent-bar">
+          <i />
+          <i />
+          <i />
+          <span>Secrets</span>
+          <span>{answer === "yes" ? "PAYMENTS_KEY added" : "None yet"}</span>
+        </div>
+        <div className="agent-page">
+          <p>
+            Name
+            <span className="agent-field">
+              <span className="typed">PAYMENTS_KEY</span>
+            </span>
+          </p>
+          <p>
+            Value
+            <span className="agent-field">
+              <span className="typed">••••••••••••</span>
+            </span>
+          </p>
+        </div>
+        <div className="agent-cursor">
+          <svg viewBox="0 0 20 22" width="20">
+            <path d="M2 2l5 18 3.5-7L18 10z" fill="#f4442e" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          <span>AI agent</span>
+        </div>
+      </div>
       <div className="approval" data-answer={answer} aria-live="polite">
         <p className="approval-state">
           <span className="pulse" aria-hidden="true" />
@@ -47,7 +76,7 @@ export function ApprovalDemo() {
           )}
         </div>
       </div>
-      <p className="text-center text-sm">A simplified copy of the real approval step</p>
+      <p className="agent-note">A simplified copy of a real run</p>
     </div>
   );
 }
