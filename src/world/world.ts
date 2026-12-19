@@ -60,8 +60,7 @@ const pause = () => new Promise<void>((done) => setTimeout(done));
 /** Does the work in short turns, so the page keeps answering while the world is built. */
 async function inTurns(work: Generator<void>, gone: AbortSignal) {
   let from = performance.now();
-  for (const _ of work) {
-    if (gone.aborted) return;
+  while (!gone.aborted && !work.next().done) {
     if (performance.now() - from < 10) continue;
     await pause();
     from = performance.now();

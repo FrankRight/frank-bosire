@@ -92,8 +92,10 @@ export class Journey {
 
   destroy() {
     cancelAnimationFrame(this.raf);
+    clearTimeout(this.rebuild);
     this.off.abort();
     this.world?.destroy();
+    this.world = null;
     document.body.style.backgroundColor = "";
     this.bar.content = this.morning;
   }
@@ -104,7 +106,7 @@ export class Journey {
       this.waiting = false;
       useDrawnScene(this.stage);
     }, 6000);
-    const [world] = await Promise.all([openWorld(this.stage, this.lastStop, this.off.signal), this.rehearse()]);
+    const world = await openWorld(this.stage, this.lastStop, this.off.signal);
     clearTimeout(giveUpAfter);
     if (!world) return void (this.waiting = false);
     const late = !this.waiting;
@@ -119,24 +121,24 @@ export class Journey {
   }
 
   /**
-   * Draws every stop once, too faint to see, while the 3D world is being built.
+   * Draws every stop once, too faint to see, while the visitor reads the first screen.
    * The first time a browser draws a shadow, a mask or a large picture it needs a moment, and that moment would make the ride stutter.
    */
   private async rehearse() {
-    if (this.p > 0.05 || !document.documentElement.classList.contains("solid")) return;
-    const frame = () => new Promise(requestAnimationFrame);
-    await frame();
-    await new Promise((done) => setTimeout(done, 60));
-    const until = performance.now() + 2500;
+    const frames = async (n: number) => {
+      while (n--) await new Promise(requestAnimationFrame);
+    };
     for (const stop of this.root.querySelectorAll(".stop:not(:first-child)")) {
-      if (this.off.signal.aborted || performance.now() > until) return;
+      // The ride has begun, so there's nothing left to prepare for.
+      if (this.off.signal.aborted || this.target() > 0.02) break;
       stop.classList.add("rehearsal");
-      await frame();
-      await frame();
-      await frame();
+      await frames(3);
       stop.classList.remove("rehearsal");
+      await frames(6);
     }
+    this.rehearsal = "over";
   }
+  private rehearsal: "due" | "on" | "over" = "due";
 
   /** Back to the drawn scene. */
   private close() {
@@ -213,7 +215,11 @@ export class Journey {
       this.look.y += (-this.pointer.y * 1.1 - this.look.y) * follow;
       nudge = this.world.draw({ now, dt, x, entering, day, p, lean: this.lean, bump, look: this.look });
       this.opened += dt;
-      if (this.opened > 2.6 && !document.hidden && !this.world.keepUp(this.gap)) this.close();
+      if (this.opened > 2.6 && this.rehearsal === "due") {
+        this.rehearsal = "on";
+        void this.rehearse();
+      }
+      if (this.rehearsal === "over" && !document.hidden && !this.world.keepUp(this.gap)) this.close();
     } else {
       this.body.style.transform = `translateY(${bump.toFixed(2)}px) rotate(${this.lean.toFixed(2)}deg)`;
       const turn = ((x - entering) / this.radius) * 57.3;
