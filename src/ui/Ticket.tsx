@@ -22,21 +22,29 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
           <div className="portrait">
             <img src={frank} alt="Frank Bosire" fetchPriority="low" width="640" height="800" />
           </div>
-          <h2>
-            Last stop. <span>I’m Frank.</span>
-          </h2>
+          <div>
+            <h2>
+              Last stop. <span>I’m Frank.</span>
+            </h2>
+            <p className="profiles">
+              <NewTab className="text-link" href={linkedin}>
+                LinkedIn
+              </NewTab>{" "}
+              <NewTab className="text-link" href={github}>
+                GitHub
+              </NewTab>
+            </p>
+          </div>
         </div>
         <div className="about-text">
-          <p>I’m a senior software engineer on AGNT5 and a <span className="whitespace-nowrap">co-founder</span> of Riviatechs. I write React, TypeScript, Next.js, Python and Kotlin.</p>{" "}
-          <p>Nairobi is on UTC+3, so my day overlaps with Africa, Europe and the Middle East.</p>{" "}
-          <p className="profiles">
-            <NewTab className="text-link" href={linkedin}>
-              LinkedIn
-            </NewTab>{" "}
-            <NewTab className="text-link" href={github}>
-              GitHub
-            </NewTab>
-          </p>
+          <p>I’m a senior software engineer on AGNT5. I write React, TypeScript, Next.js, Python and Kotlin.</p>{" "}
+          <p>My day in Nairobi (UTC+3) overlaps with Africa, Europe and the Middle East.</p>
+          <figure className="quote">
+            <blockquote>“Frank has a great personality.”</blockquote>
+            <figcaption>
+              Maluki Muthusi, my <span className="whitespace-nowrap">co-founder</span> at Riviatechs
+            </figcaption>
+          </figure>
         </div>
       </div>
       <div className="ticket">

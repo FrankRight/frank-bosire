@@ -1,5 +1,6 @@
 import carlex from "./assets/carlex.webp";
 import diani from "./assets/diani.webp";
+import justapply from "./assets/justapply.webp";
 import mboya from "./assets/mboya.webp";
 import riviaquote from "./assets/riviaquote.webp";
 import timber from "./assets/timber.webp";
@@ -33,6 +34,14 @@ export type Project = {
 
 /** Each of these gets a billboard. Its key is the "id" of its stop. */
 export const projects: Record<string, Project> = {
+  justapply: {
+    title: "JustApply",
+    text: "An AI recruiting platform from the company behind AGNT5. I built its job, candidate, interview and reporting screens, and its email campaigns.",
+    made: "Made at ProtoML Inc. with React and TypeScript",
+    tone: "bg-teal text-ink",
+    link: { label: "Visit the website", href: "https://www.justapply.ai" },
+    image: { src: justapply, alt: "Home page of JustApply, the AI platform for recruiting, with a list of open jobs below the headline" },
+  },
   mboya: {
     title: "Decent Mboya Construction",
     text: "A website for a roofing, ceilings and gutters company. Quote requests arrive on WhatsApp already written, and the company updates its own projects from a private admin page.",
@@ -87,6 +96,7 @@ export const stops = [
   { id: "start", name: "Start", sign: "WELCOME" },
   { id: "agent", name: "AI agent", sign: "AI AGENT" },
   { id: "windows", name: "AGNT5", sign: `${pullRequests.length} MERGED` },
+  { id: "justapply", name: "JustApply", sign: "JUSTAPPLY" },
   { id: "riviaquote", name: "Riviaquote", sign: "RIVIAQUOTE" },
   { id: "mboya", name: "Decent Mboya", sign: "DECENT MBOYA" },
   { id: "carlex", name: "Carlex", sign: "CARLEX" },
