@@ -40,7 +40,7 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
           <p>I’m a senior software engineer on AGNT5. I write React, TypeScript, Next.js, Python and Kotlin.</p>{" "}
           <p>My day in Nairobi (UTC+3) overlaps with Africa, Europe and the Middle East.</p>
           <figure className="quote">
-            <blockquote>“Frank has a great personality.”</blockquote>
+            <blockquote>“Frank has a great personality, and that is everything.”</blockquote>
             <figcaption>
               Maluki Muthusi, my <span className="whitespace-nowrap">co-founder</span> at Riviatechs
             </figcaption>
@@ -55,7 +55,8 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
             <Pick label="Who it is for" options={places} value={place} onChange={setPlace} />
           </p>
           <p>
-            I’ve built something close:{" "}
+            <span className="full">I’ve built something close:</span>
+            <span className="brief">Like this:</span>{" "}
             <button type="button" className="text-link" onClick={() => goTo(stops.findIndex(({ id }) => id === choice.stop))}>
               ride back to {choice.example}
             </button>

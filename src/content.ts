@@ -110,7 +110,7 @@ export const needs: { label: string; stop: string; example: string; place?: stri
   { label: "a website", stop: "mboya", example: "Decent Mboya" },
   { label: "an online shop", stop: "diani", example: "Diani Gifts" },
   { label: "a web app", stop: "riviaquote", example: "Riviaquote" },
-  { label: "an AI agent", stop: "agent", example: "the agent that asks first" },
-  { label: "a developer", stop: "windows", example: "my work on AGNT5", place: "my team" },
+  { label: "an AI agent", stop: "agent", example: "my AI agent" },
+  { label: "a developer", stop: "windows", example: "AGNT5", place: "my team" },
 ];
 export const places = ["my business", "my startup", "my team", "my school"];
