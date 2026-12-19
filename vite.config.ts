@@ -1,6 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, type HtmlTagDescriptor, type Plugin } from "vite";
 
 // Link previews need full addresses. Vercel gives the live domain at build time.
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -8,11 +8,15 @@ const site = host ? `https://${host}` : "http://localhost:4173";
 
 const sitePages: Plugin = {
   name: "site-pages",
-  transformIndexHtml: (html) => ({
-    html: html.replaceAll("__SITE__", site),
+  transformIndexHtml: (html, { bundle, path }) => {
+    const tags: HtmlTagDescriptor[] = [];
     // Vercel Web Analytics. The script only exists on Vercel.
-    tags: host ? [{ tag: "script", attrs: { defer: true, src: "/_vercel/insights/script.js" }, injectTo: "head" }] : [],
-  }),
+    if (host) tags.push({ tag: "script", attrs: { defer: true, src: "/_vercel/insights/script.js" }, injectTo: "head" });
+    // The 3D world starts downloading with the page, not after it.
+    const world = Object.values(bundle ?? {}).find((file) => file.type === "chunk" && file.name === "world");
+    if (world && path === "/index.html") tags.push({ tag: "link", attrs: { rel: "modulepreload", crossorigin: true, fetchpriority: "low", href: `/${world.fileName}` }, injectTo: "head" });
+    return { html: html.replaceAll("__SITE__", site), tags };
+  },
   generateBundle() {
     this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n` });
     this.emitFile({

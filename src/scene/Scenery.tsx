@@ -20,16 +20,16 @@ export function Scenery({ children }: { children: ReactNode }) {
       </div>
       <div className="sun" data-part="sun" aria-hidden="true" />
       <div className="moon" data-part="moon" aria-hidden="true" />
-      <div className="clouds" data-sky="lights" data-speed={0.03} aria-hidden="true">
+      <div className="clouds drawn" data-sky="lights" data-speed={0.03} aria-hidden="true">
         <Cloud className="left-[12%] top-[9svh] w-40" />
         <Cloud className="left-[58%] top-[21svh] w-28" />
         <Cloud className="left-[96%] top-[8svh] w-44" />
       </div>
-      <Tiles speed={0.06} count={3} className="hills" sky="hill-far hill-near"><Hills /></Tiles>
+      <Tiles speed={0.06} count={3} className="hills drawn" sky="hill-far hill-near"><Hills /></Tiles>
       {children}
-      <Tiles speed={0.2} className="city" sky="city-far city-near lights"><Skyline /></Tiles>
-      <div className="earth" data-sky="earth" aria-hidden="true" />
-      <Tiles speed={0.62} className="roadside" sky="bloom bloom-light trunk grass lights"><Roadside /></Tiles>
+      <Tiles speed={0.2} className="city drawn" sky="city-far city-near lights"><Skyline /></Tiles>
+      <div className="earth drawn" data-sky="earth" aria-hidden="true" />
+      <Tiles speed={0.62} className="roadside drawn" sky="bloom bloom-light trunk grass lights"><Roadside /></Tiles>
     </>
   );
 }
@@ -37,9 +37,9 @@ export function Scenery({ children }: { children: ReactNode }) {
 export function Road() {
   return (
     <>
-      <div className="road" data-sky="road" aria-hidden="true" />
-      <Tiles speed={1} count={5} className="kerb" sky="lights"><div className="kerb-tile" /></Tiles>
-      <Tiles speed={1} count={5} className="lane"><div className="lane-tile" /></Tiles>
+      <div className="road drawn" data-sky="road" aria-hidden="true" />
+      <Tiles speed={1} count={5} className="kerb drawn" sky="lights"><div className="kerb-tile" /></Tiles>
+      <Tiles speed={1} count={5} className="lane drawn"><div className="lane-tile" /></Tiles>
     </>
   );
 }

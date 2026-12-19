@@ -16,6 +16,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#6cc4f1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // The 3D scene needs a graphics chip and a fair amount of data. Everyone else gets the drawn one.
+      if (window.WebGL2RenderingContext && !navigator.connection?.saveData) document.documentElement.classList.add("solid");
+    </script>
     <noscript>
       <!-- Without scripts the bus can't drive, so the stops follow each other down a normal page. -->
       <style>

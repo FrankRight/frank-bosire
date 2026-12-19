@@ -1,4 +1,5 @@
 import { callLink, contact, mailLink, whatsappLink } from "../content";
+import { CopyEmail } from "./CopyEmail";
 import { NewTab } from "./NewTab";
 
 const HELLO = "Hi Frank, I’ve just seen your website.";
@@ -14,6 +15,7 @@ export function MessageMe() {
         <NewTab href={whatsappLink(HELLO)}>WhatsApp</NewTab>
         <a href={mailLink(HELLO)}>Email</a>
         <a href={callLink}>Call {contact.phone}</a>
+        <CopyEmail label="Copy my email address" />
       </div>
     </div>
   );

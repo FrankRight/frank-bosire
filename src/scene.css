@@ -17,6 +17,15 @@
 .world { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
 .petals { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
+/* The 3D world takes the place of everything drawn. Until it's ready, the sky, the name and the ground are enough. */
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .5s; }
+[data-world="on"] .scene { opacity: 1; }
+.solid .drawn:not(.earth, .road) { visibility: hidden; }
+.solid [data-world="on"] .drawn { visibility: hidden; transition: visibility 0s .5s; }
+.solid [data-world="on"] .name { opacity: 0; transition: opacity .3s .15s; }
+.solid .bus svg { opacity: 0; }
+.solid .drawn * { animation: none; }
+
 .stars { position: absolute; inset: 0; opacity: var(--lights); }
 .stars i { position: absolute; left: 0; top: 0; width: 1.4px; height: 1.4px; border-radius: 50%; animation: twinkle 3.6s ease-in-out infinite; }
 .sun, .moon { position: absolute; left: 0; top: 0; border-radius: 50%; }
@@ -53,16 +62,16 @@
 .word { display: block; white-space: nowrap; }
 .letter { display: inline-block; animation: letter-in 1.15s calc(var(--n) * 55ms + .15s) cubic-bezier(.16, 1.1, .3, 1) backwards; }
 
-.bus { position: absolute; left: 5vw; bottom: 5.4svh; width: min(45svh, 68vw); will-change: transform; transform: translate3d(-110vw, 0, 0); }
+.bus { position: absolute; left: 5vw; bottom: 5.4svh; width: min(48svh, 68vw); will-change: transform; transform: translate3d(-110vw, 0, 0); }
 .still .bus { transform: none; }
 .bus button { display: block; width: 100%; border-radius: 1.5rem; }
 .bus svg { display: block; width: 100%; overflow: visible; }
 .bus ellipse, .beam { pointer-events: none; }
 .wheel, .chassis { transform-box: fill-box; transform-origin: center; }
 .graffiti {
-  font-family: var(--font-sans); font-size: 50px; font-weight: 900; font-stretch: 125%; letter-spacing: -1px;
-  fill: #fff; stroke: #1e1353; stroke-width: 9px; stroke-linejoin: round; paint-order: stroke;
-  transform: skewX(-9deg); transform-origin: 266px 196px;
+  font-family: var(--font-sans); font-size: 39px; font-weight: 900; font-stretch: 125%; letter-spacing: -.5px;
+  fill: #fff; stroke: #1e1353; stroke-width: 8px; stroke-linejoin: round; paint-order: stroke;
+  transform: skewX(-9deg); transform-origin: 265px 190px;
 }
 .led { font: 900 20px var(--font-led); letter-spacing: 1.5px; fill: #ffb52e; animation: led .7s steps(5) backwards; }
 

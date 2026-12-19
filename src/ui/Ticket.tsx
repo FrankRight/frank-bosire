@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { callLink, contact, github, linkedin, mailLink, needs, places, stops, whatsappLink } from "../content";
 import frank from "../assets/frank.webp";
+import { CopyEmail } from "./CopyEmail";
 import { NewTab } from "./NewTab";
 import { Pick } from "./Pick";
 
@@ -69,12 +70,15 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
           <a className="button" href={mailLink(message)}>
             Email<span className="long"> me</span>
           </a>
+          <span className="address-short">
+            <CopyEmail />
+          </span>
           <a className="text-link" href={callLink}>
             Call<span className="long"> {contact.phone}</span>
           </a>
           {/* For visitors whose computer has no email program set up */}
           <p className="address">
-            Or copy my address: <span>{contact.email}</span>
+            <span className="address-lead">Or copy my address:</span> <CopyEmail />
           </p>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
 import { projects, stops } from "./content";
 import { Journey, LEG } from "./journey";
+import { openWorld } from "./open";
 import { Bus } from "./scene/Bus";
 import { Road, Scenery } from "./scene/Scenery";
 import { MORNING, skyPainter } from "./sky";
@@ -146,6 +147,7 @@ function Ride() {
           <Name />
         </Scenery>
         <Road />
+        <canvas className="scene" aria-hidden="true" />
         <canvas className="petals" data-part="petals" aria-hidden="true" />
         <div className="world" data-speed={1}>
           <Stops stop={stop} goTo={goTo} />
@@ -160,7 +162,26 @@ function Ride() {
 
 function StillPage() {
   const root = useRef<HTMLElement>(null);
-  useEffect(() => void skyPainter(root.current!)(0), []);
+  useEffect(() => {
+    skyPainter(root.current!)(0);
+    const stage = root.current!.querySelector<HTMLElement>(".stage")!;
+    const off = new AbortController();
+    let close = () => {};
+    void openWorld(stage, LAST, off.signal).then((world) => {
+      if (!world) return;
+      close = () => world.destroy();
+      const draw = () => world.draw({ now: 0, dt: 0, x: 0, entering: 0, day: 0, p: 0, lean: 0, bump: 0, look: { x: 0, y: 0 } });
+      world.settle();
+      world.board(stops[0]!.sign, true);
+      draw();
+      stage.dataset.world = "on";
+      addEventListener("resize", () => (world.resize(), draw()), { signal: off.signal });
+    });
+    return () => {
+      off.abort();
+      close();
+    };
+  }, []);
   const goTo = (to: number) => root.current?.querySelector(`[data-stop="${to}"]`)?.scrollIntoView();
   return (
     <main ref={root} className="still" style={MORNING}>
@@ -169,6 +190,7 @@ function StillPage() {
           <Name />
         </Scenery>
         <Road />
+        <canvas className="scene" aria-hidden="true" />
         <Bus board={stops[0]!.sign} />
       </div>
       <Stops stop={-1} goTo={goTo} />
