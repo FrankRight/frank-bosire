@@ -4,10 +4,10 @@ import mboya from "./assets/mboya.webp";
 import riviaquote from "./assets/riviaquote.webp";
 import timber from "./assets/timber.webp";
 
-/** Fill these in to switch on the buttons that send a message. */
+/** The phone number is used for WhatsApp and for calls. Start it with the country code. */
 export const contact = {
-  whatsapp: "", // country code first, digits only, for example 2547XXXXXXXX
-  email: "",
+  phone: "+254 719 795 945",
+  email: "frankbosire2017@gmail.com",
 };
 
 export const github = "https://github.com/FrankRight";

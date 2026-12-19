@@ -9,7 +9,7 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
   const [place, setPlace] = useState(0);
   const choice = needs[need]!;
   const message = encodeURIComponent(`Hi Frank, I need ${choice.label} for ${places[place]}.`);
-  const canSend = Boolean(contact.whatsapp || contact.email);
+  const digits = contact.phone.replace(/\D/g, "");
 
   return (
     <div className="last-stop">
@@ -42,19 +42,22 @@ export function Ticket({ goTo }: { goTo: (stop: number) => void }) {
           </p>
         </div>
         <div className="ticket-stub">
-          {contact.whatsapp && (
-            <NewTab className="button" href={`https://wa.me/${contact.whatsapp}?text=${message}`}>
-              WhatsApp me
-            </NewTab>
-          )}
-          {contact.email && (
-            <a className="button" href={`mailto:${contact.email}?subject=Project%20enquiry&body=${message}`}>
-              Email me
-            </a>
-          )}
-          <NewTab className={canSend ? "text-link" : "button"} href={github}>
-            <span className="long">Find me on </span>GitHub
+          <NewTab className="button" href={`https://wa.me/${digits}?text=${message}`}>
+            WhatsApp<span className="long"> me</span>
           </NewTab>
+          <a className="button" href={`mailto:${contact.email}?subject=Project%20enquiry&body=${message}`}>
+            Email<span className="long"> me</span>
+          </a>
+          <a className="text-link" href={`tel:+${digits}`}>
+            Call<span className="long"> {contact.phone}</span>
+          </a>
+          <NewTab className="text-link" href={github}>
+            GitHub
+          </NewTab>
+          {/* For visitors whose computer has no email program set up */}
+          <p className="address">
+            Or copy my address: <span>{contact.email}</span>
+          </p>
         </div>
       </div>
     </div>

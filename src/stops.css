@@ -123,6 +123,10 @@
 .pick-list li[data-active="true"] { background: var(--color-band); color: var(--color-ink); }
 @media (forced-colors: active) { .pick-list li[data-active="true"] { outline: 2px solid; } }
 
+.ticket-stub .text-link { display: inline-block; padding-block: .4em; }
+.address { width: 100%; font-size: 1rem; }
+.address span { font-weight: 650; user-select: all; }
+
 /* Route map */
 .route { position: absolute; left: 50%; top: 1.6svh; translate: -50% 0; width: min(92vw, 66rem); border-radius: 999px; background: #fff; padding: .55rem 1rem; box-shadow: 0 .5rem 1.6rem -.7rem rgb(13 10 34 / .55); }
 .route ol { position: relative; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
@@ -160,9 +164,9 @@
   .portrait { width: clamp(4.4rem, 12.5svh, 10rem); padding: .3rem .3rem 0; border-radius: .7rem; background-position: 0 calc(100% - .28rem); background-size: 100% .35rem; }
   .portrait img { margin-bottom: .92rem; border-radius: .4rem; }
   .last-stop { top: 9.5svh; height: 65.5svh; gap: 2svh; }
-  .ticket-stub { gap: .5rem .75rem; font-size: .92rem; }
+  .ticket-stub { gap: .4rem .85rem; font-size: .92rem; }
   .ticket-stub .button { padding: .65em 1.05em; }
-  .ticket-stub .text-link .long { display: none; }
+  .ticket-stub .long, .address { display: none; }
   .block { width: min(88vw, 54svh); }
   .pane { aspect-ratio: 1.25; }
 }
