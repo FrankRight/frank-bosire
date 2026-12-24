@@ -58,5 +58,6 @@
   { "repo": "sdk-typescript", "number": 117, "title": "Rewrite strict JSON schemas on the edge path, as the native path does" },
   { "repo": "sdk-core", "number": 82, "title": "Report a refused append as a rejection, not a connection error" },
   { "repo": "sdk-typescript", "number": 118, "title": "Keep every answer given before a durable sleep when the timer resumes" },
-  { "repo": "sdk-go", "number": 68, "title": "Cancel Go pull jobs when the runtime revokes their lease" }
+  { "repo": "sdk-go", "number": 68, "title": "Cancel Go pull jobs when the runtime revokes their lease" },
+  { "repo": "sdk-python", "number": 156, "title": "Start the workflow again when a durable timer resumes it" }
 ]
